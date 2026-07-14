@@ -1,0 +1,8 @@
+spring:
+  profiles:
+    active:
+        - dev
+  application:
+    name: my-blog
+server:
+  port: 9090

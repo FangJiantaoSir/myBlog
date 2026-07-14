@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" value="4bd9571a-a81d-49c9-8e21-1ebae0a20b9a" />
+    <file url="file://$PROJECT_DIR$/my-blog/src/main/resources/cn/itFang/mapper/user/UserMapper.xml" value="4bd9571a-a81d-49c9-8e21-1ebae0a20b9a" />
+  </component>
+</project>
