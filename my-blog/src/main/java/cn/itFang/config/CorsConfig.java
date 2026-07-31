@@ -17,14 +17,4 @@ public class CorsConfig implements WebMvcConfigurer {
                     .maxAge(3600);
         }
 
-        @Override
-        public void addResourceHandlers(ResourceHandlerRegistry registry) {
-            // 配置 tianai-captcha 前端资源访问路径
-            // tianai-captcha 的前端资源通常位于 META-INF/resources/tac/ 目录下
-            registry.addResourceHandler("/tac/**")
-                    .addResourceLocations("classpath:/META-INF/resources/tac/")
-                    .addResourceLocations("classpath:/META-INF/resources/webjars/tianai-captcha/")
-                    .addResourceLocations("classpath:/static/tac/")
-                    .setCachePeriod(3600);
-        }
     }

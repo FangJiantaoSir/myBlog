@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.itFang.mapper.role.SysRoleMenuMapper">
+
+    <select id="findPermsByRoleId" resultType="java.lang.String">
+        SELECT DISTINCT m.perms
+        FROM sys_role_menu rm
+        JOIN sys_menu m ON rm.menu_id = m.id
+        WHERE rm.role_id IN
+        <foreach collection="roleIds" item="roleId" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+        AND rm.is_delete = 0
+        AND m.is_delete = 0
+        AND m.perms != ''
+    </select>
+
+    <select id="findMenuNamesByRoleIds" resultType="java.util.HashMap">
+        SELECT rm.role_id AS role_id, m.menu_name AS menuName
+        FROM sys_role_menu rm
+        JOIN sys_menu m ON rm.menu_id = m.id
+        WHERE rm.role_id IN
+        <foreach collection="roleIds" item="roleId" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+        AND rm.is_delete = 0
+        AND m.is_delete = 0
+        ORDER BY rm.role_id, m.sort
+    </select>
+
+    <select id="findMenuIdsByRoleId" resultType="java.lang.Long">
+        SELECT menu_id
+        FROM sys_role_menu
+        WHERE role_id = #{roleId} AND is_delete = 0
+    </select>
+
+    <delete id="deleteByRoleId">
+        DELETE FROM sys_role_menu WHERE role_id = #{roleId}
+    </delete>
+
+    <insert id="batchInsert">
+        INSERT INTO sys_role_menu(role_id, menu_id, is_delete)
+        VALUES
+        <foreach collection="menuIds" item="menuId" separator=",">
+            (#{roleId}, #{menuId}, 0)
+        </foreach>
+    </insert>
+</mapper>

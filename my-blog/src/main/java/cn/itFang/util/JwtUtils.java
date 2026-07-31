@@ -14,8 +14,8 @@ public class JwtUtils {
     @Value("${jwt.secret}")
     private String secret;
 
-    // accessToken 有效期 30分钟
-    private static final long ACCESS_EXPIRE = 30 * 60 * 1000;
+    // accessToken 有效期 24小时
+    private static final long ACCESS_EXPIRE = 24 * 60 * 60 * 1000;
     // refreshToken 有效期 7天
     private static final long REFRESH_EXPIRE = 7 * 24 * 60 * 60 * 1000;
 

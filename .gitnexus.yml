@@ -1,0 +1,7 @@
+# 只分析 Java 语言，其他全部跳过
+languages:
+  - java
+
+# 或者显式排除 kotlin
+# skip_languages:
+#   - kotlin

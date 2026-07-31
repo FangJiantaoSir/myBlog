@@ -2,9 +2,11 @@ package pojo.system;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import pojo.base.BaseEntity;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 @Schema(description = "系统用户实体类")
 public class SysUser extends BaseEntity {
 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.itFang.mapper.role.SysRoleMapper">
+    <insert id="insert">
+        insert into sys_role(role_code, role_name, description, status, create_time, update_time, is_delete)
+        values (#{roleCode}, #{roleName}, #{description}, #{status}, now(), now(), 0)
+    </insert>
+    <update id="deleteById">
+        update sys_role set is_delete = 1 where id = #{id}
+    </update>
+    <update id="updateById">
+        UPDATE sys_role
+        <set>
+            <if test="roleCode != null and roleCode != ''">role_code = #{roleCode},</if>
+            <if test="roleName != null and roleName != ''">role_name = #{roleName},</if>
+            <if test="description != null">description = #{description},</if>
+        </set>
+        WHERE id = #{id} AND is_delete = 0
+    </update>
+
+    <select id="selectRoleInfoByUserId" resultType="java.lang.String">
+
+    </select>
+    <select id="findByPage" resultType="pojo.system.SysRole">
+        select *
+        from sys_role
+        <where>
+            <if test="keyword != null and keyword != ''">
+                (role_name like concat('%',#{keyword},'%') or role_code like concat('%',#{keyword},'%'))
+            </if>
+            and is_delete = 0
+        </where>
+    </select>
+
+    <select id="findAll" resultType="pojo.system.SysRole">
+        select id, role_name, role_code, description, status, create_time, update_time
+        from sys_role
+        where is_delete = 0
+    </select>
+</mapper>

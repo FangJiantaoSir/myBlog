@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.itFang.mapper.site.SysSiteSettingMapper">
+    <resultMap id="SiteSettingMap" type="pojo.system.SysSiteSetting">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="subtitle" property="subtitle"/>
+        <result column="description" property="description"/>
+        <result column="author" property="author"/>
+        <result column="email" property="email"/>
+        <result column="github" property="github"/>
+        <result column="avatar" property="avatar"/>
+        <result column="icp" property="icp"/>
+        <result column="since" property="since"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_delete" property="isDelete"/>
+    </resultMap>
+
+    <sql id="columns">
+        id, title, subtitle, description, author, email, github, avatar, icp, since, create_time, update_time, is_delete
+    </sql>
+
+    <select id="selectOne" resultMap="SiteSettingMap">
+        select <include refid="columns"/>
+        from site_config
+        where is_delete = 0
+        limit 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into site_config (title, subtitle, description, author, email, github, avatar, icp, since, create_time, update_time, is_delete)
+        values (#{title}, #{subtitle}, #{description}, #{author}, #{email}, #{github}, #{avatar}, #{icp}, #{since}, now(), now(), 0)
+    </insert>
+
+    <update id="update">
+        update site_config
+        <set>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="subtitle != null">
+                subtitle = #{subtitle},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="author != null">
+                author = #{author},
+            </if>
+            <if test="email != null">
+                email = #{email},
+            </if>
+            <if test="github != null">
+                github = #{github},
+            </if>
+            <if test="avatar != null">
+                avatar = #{avatar},
+            </if>
+            <if test="icp != null">
+                icp = #{icp},
+            </if>
+            <if test="since != null">
+                since = #{since},
+            </if>
+            update_time = now()
+        </set>
+        where id = #{id}
+          and is_delete = 0
+    </update>
+
+</mapper>

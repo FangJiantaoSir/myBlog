@@ -18,6 +18,12 @@ spring:
       connect-timeout: 2000ms  # 新增：连接建立超时
       client-type: lettuce  # 明确指定使用Lettuce
 
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 2MB
+      max-request-size: 5MB
+
 mybatis:
   mapper-locations: classpath:/cn/itFang/mapper/**/*.xml
   # 3. 全局配置（可选，优化使用体验）
@@ -25,18 +31,22 @@ mybatis:
     # 开启驼峰命名自动转换（比如数据库的 user_name → 实体类的 userName）
     map-underscore-to-camel-case: true
 
-#sp:
-#  parent:
-#    noAuthUrls:
-#      - /admin/system/index/login
-#      - /admin/system/index/generateValidateCode
-
-  minio:
-    endpointUrl: http://127.0.0.1:9000
-    accessKey: admin   # 替换为实际的 Access Key
-    secretKey: 12345678     # 替换为实际的 Secret Key
-    bucketName: shop-parent
-
+minio:
+  endpointUrl: http://127.0.0.1:9000
+  accessKey: admin   # 替换为实际的 Access Key
+  secretKey: 12345678     # 替换为实际的 Secret Key
+  bucketName: shop-parent
 
 jwt:
   secret: abcdefghijklmnopqrstuvwxyz123456  # 生产环境务必改成复杂32位以上字符串！
+
+#logging:
+#  level:
+#    cn.itFang.mapper: DEBUG
+
+# application-dev.yml 加配置
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest

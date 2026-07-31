@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.itFang.mapper.post.SysPostMapper">
+    <sql id="sysPostVoColumns">
+        id, title, summary, cover_image, view_count, comment_count, like_count,is_published, is_featured, create_time, update_time, is_delete
+    </sql>
+    <sql id="fullColumns">
+        id, title, summary, content, cover_image, view_count, comment_count, like_count,is_published, is_featured, create_time, update_time, is_delete
+    </sql>
+    <insert id="createPost" useGeneratedKeys="true" keyProperty="id">
+        insert sys_post (title, summary, content, cover_image,
+                         view_count, comment_count, like_count,is_published, is_featured, create_time, update_time, is_delete)
+        values (#{title}, #{summary}, #{content}, #{coverImage},
+                #{viewCount}, #{commentCount}, #{likeCount}, #{isPublished}, #{isFeatured}, now(), now(), 0)
+    </insert>
+    <update id="updateByIdForPublish">
+        update sys_post
+        <set>
+            is_published = #{isPublished}
+        </set>
+        where id = #{id}
+    </update>
+    <update id="updateByIdForFeatured">
+        update sys_post
+        <set>
+            is_featured = #{isFeatured}
+        </set>
+        where id = #{id}
+    </update>
+    <update id="deletePost">
+        update sys_post
+        set is_delete = 1
+        where id = #{id}
+    </update>
+    <update id="updatePost">
+        update sys_post
+        <set>
+            <if test="sysPost.title != null">title = #{sysPost.title},</if>
+            <if test="sysPost.summary != null">summary = #{sysPost.summary},</if>
+            <if test="sysPost.content != null">content = #{sysPost.content},</if>
+            <if test="sysPost.coverImage != null">cover_image = #{sysPost.coverImage},</if>
+            <if test="sysPost.viewCount != null">view_count = #{sysPost.viewCount},</if>
+            <if test="sysPost.commentCount != null">comment_count = #{sysPost.commentCount},</if>
+            <if test="sysPost.likeCount != null">like_count = #{sysPost.likeCount},</if>
+            <if test="sysPost.isPublished != null">is_published = #{sysPost.isPublished},</if>
+            <if test="sysPost.isFeatured != null">is_featured = #{sysPost.isFeatured},</if>
+            update_time = now()
+        </set>
+        where id = #{id} and is_delete = 0
+    </update>
+
+    <select id="findById" resultType="pojo.system.SysPost">
+        select <include refid="fullColumns"/>
+        from sys_post
+        where id = #{id} and is_delete = 0
+    </select>
+
+    <select id="findByPage" resultType="vo.system.SysPostVo">
+        select <include refid="sysPostVoColumns"/>
+            from sys_post
+        <where>
+            <if test="keyword != null">
+                and title like concat('%', #{keyword}, '%')
+            </if>
+            <if test="isPublished != null">
+                and is_published = #{isPublished}
+            </if>
+            <if test="isFeatured != null">
+                and is_featured = #{isFeatured}
+            </if>
+            and is_delete = 0
+        </where>
+        <if test="orderBy != null and orderBy != ''">
+            order by ${orderBy}
+        </if>
+    </select>
+</mapper>

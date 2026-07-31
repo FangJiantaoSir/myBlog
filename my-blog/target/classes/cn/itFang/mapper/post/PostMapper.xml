@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.itFang.mapper.post.PostMapper">
+    <sql id="sysPostVoColumns">
+        id, title, summary, cover_image, view_count, comment_count, like_count,is_published, is_featured, create_time, update_time, is_delete
+    </sql>
+    <sql id="fullColumns">
+        id, title, summary, content, cover_image, view_count, comment_count, like_count,is_published, is_featured, create_time, update_time, is_delete
+    </sql>
+
+    <select id="getPostDetail" resultType="pojo.system.SysPost">
+        select <include refid="fullColumns"/>
+            from sys_post
+            where id = #{id} and is_delete = 0 and is_published = 1
+    </select>
+    <select id="findByPage" resultType="pojo.system.SysPost">
+        select <include refid="fullColumns"/>
+            from sys_post
+            where is_delete = 0 and is_published = 1
+            order by create_time desc
+    </select>
+    <select id="findFeatured" resultType="pojo.system.SysPost">
+        select <include refid="sysPostVoColumns"/>
+            from sys_post
+            where is_delete = 0 and is_published = 1 and is_featured = 1
+            order by create_time desc
+    </select>
+
+    <select id="findByCondition" resultType="pojo.system.SysPost">
+        select p.id, p.title, p.summary, p.content, p.cover_image, p.view_count,
+               p.comment_count, p.like_count, p.is_published, p.is_featured,
+               p.create_time, p.update_time, p.is_delete
+        from sys_post p
+        <if test="categoryId != null">
+            inner join sys_post_category pc on p.id = pc.post_id and pc.category_id = #{categoryId}
+        </if>
+        <if test="tagId != null">
+            inner join sys_post_tag pt on p.id = pt.post_id and pt.tag_id = #{tagId}
+        </if>
+        <where>
+            <if test="keyword != null and keyword != ''">
+                and (p.title like concat('%', #{keyword}, '%') or p.summary like concat('%', #{keyword}, '%'))
+            </if>
+            and p.is_delete = 0 and p.is_published = 1
+        </where>
+        order by p.create_time desc, p.id desc
+    </select>
+
+    <select id="countPublished" resultType="long">
+        select count(1) from sys_post where is_delete = 0 and is_published = 1
+    </select>
+
+    <select id="sumViews" resultType="long">
+        select coalesce(sum(view_count), 0) from sys_post where is_delete = 0 and is_published = 1
+    </select>
+
+    <select id="countDrafts" resultType="long">
+        select count(1) from sys_post where is_delete = 0 and is_published = 0
+    </select>
+
+</mapper>
